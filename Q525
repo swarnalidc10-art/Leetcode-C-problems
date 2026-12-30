@@ -1,0 +1,23 @@
+
+class Solution {
+public:
+    int findMaxLength(vector<int>& nums) {
+        unordered_map<int, int> firstIndex;
+        firstIndex[0] = -1;   // prefix sum 0 first seen before array starts
+        
+        int sum = 0;
+        int maxLen = 0;
+        
+        for (int i = 0; i < nums.size(); i++) {
+            sum += (nums[i] == 1 ? 1 : -1);
+            
+            if (firstIndex.count(sum)) {
+                maxLen = max(maxLen, i - firstIndex[sum]);
+            } else {
+                firstIndex[sum] = i;
+            }
+        }
+        
+        return maxLen;
+    }
+};
